@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FetalAI - Prediction</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0ea5e9;
+            --primary-dark: #0284c7;
+            --background: #f0f9ff;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--card-bg);
+            max-width: 800px;
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05), 0 4px 6px rgba(0, 0, 0, 0.02);
+            padding: 40px;
+            overflow: hidden;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: var(--primary-dark);
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* 2-Column Grid for Inputs */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .input-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: #f8fafc;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+        }
+
+        button {
+            background: var(--primary-color);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.1s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 6px rgba(14, 165, 233, 0.2);
+        }
+
+        button:hover {
+            background: var(--primary-dark);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            background-color: #ecfdf5;
+            border-left: 5px solid #10b981;
+            color: #065f46;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>🩺 FetalAI</h1>
+            <p>Advanced Fetal Health Prediction System</p>
+        </div>
+
+        <form action="/predict" method="post">
+            
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="baseline_value">Baseline Value</label>
+                    <input type="number" step="any" id="baseline_value" name="baseline value" placeholder="e.g. 120" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="accelerations">Accelerations</label>
+                    <input type="number" step="any" id="accelerations" name="accelerations" placeholder="e.g. 0.005" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="fetal_movement">Fetal Movement</label>
+                    <input type="number" step="any" id="fetal_movement" name="fetal_movement" placeholder="e.g. 0.002" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="uterine_contractions">Uterine Contractions</label>
+                    <input type="number" step="any" id="uterine_contractions" name="uterine_contractions" placeholder="e.g. 0.008" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="light_decelerations">Light Decelerations</label>
+                    <input type="number" step="any" id="light_decelerations" name="light_decelerations" placeholder="e.g. 0.003" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="severe_decelerations">Severe Decelerations</label>
+                    <input type="number" step="any" id="severe_decelerations" name="severe_decelerations" placeholder="e.g. 0" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="prolongued_decelerations">Prolongued Decelerations</label>
+                    <input type="number" step="any" id="prolongued_decelerations" name="prolongued_decelerations" placeholder="e.g. 0.001" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="abnormal_short_term_variability">Abnormal Short Term Variability</label>
+                    <input type="number" step="any" id="abnormal_short_term_variability" name="abnormal_short_term_variability" placeholder="e.g. 70" required>
+                </div>
+            </div>
+
+            <button type="submit">Predict Health Status</button>
+
+        </form>
+
+        {% if prediction_text %}
+            <div class="result">
+                {{ prediction_text }}
+            </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
